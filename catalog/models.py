@@ -4,6 +4,7 @@ from django.conf import settings
 
 class Author(models.Model):
     """Автор книги."""
+
     name = models.CharField("Имя автора", max_length=255)
     birth_date = models.DateField("Дата рождения", null=True, blank=True)
 
@@ -15,8 +16,10 @@ class Author(models.Model):
     def __str__(self):
         return self.name
 
+
 class Book(models.Model):
     """Модель книги."""
+
     title = models.CharField(max_length=255)
     author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="books")
     genre = models.CharField(max_length=100, blank=True)
@@ -30,9 +33,13 @@ class Book(models.Model):
     def __str__(self):
         return self.title
 
+
 class BookLoan(models.Model):
     """Выдача книги пользователю."""
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="loans")
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="loans"
+    )
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="loans")
     borrowed_at = models.DateTimeField(auto_now_add=True)
     returned_at = models.DateTimeField(null=True, blank=True)

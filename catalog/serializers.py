@@ -26,4 +26,13 @@ class BookLoanSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = BookLoan
-        fields = ["id", "user", "user_email", "book", "book_title", "borrowed_at", "returned_at", "is_returned"]
+        fields = [
+            "id",
+            "user",
+            "user_email",
+            "book",
+            "book_title",
+            "borrowed_at",
+            "returned_at",
+            "is_returned",
+        ]

@@ -21,7 +21,6 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         user = CustomUser.objects.create_user(
-            email=validated_data["email"],
-            password=validated_data["password"]
+            email=validated_data["email"], password=validated_data["password"]
         )
         return user

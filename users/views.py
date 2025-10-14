@@ -7,6 +7,7 @@ from .serializers import UserSerializer, RegisterSerializer
 
 class RegisterView(generics.CreateAPIView):
     """Регистрация нового пользователя."""
+
     queryset = CustomUser.objects.all()
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
@@ -14,6 +15,7 @@ class RegisterView(generics.CreateAPIView):
 
 class UserDetailView(APIView):
     """Возвращает данные текущего аутентифицированного пользователя."""
+
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
