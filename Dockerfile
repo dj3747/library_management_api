@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /app
 
 # Установка Poetry
-RUN pip install poetry
+RUN pip install --no-cache-dir poetry
 
 # Копируем файл с зависимостями
 COPY pyproject.toml poetry.lock* ./
@@ -23,9 +23,6 @@ RUN poetry config virtualenvs.create false \
 
 # Копируем весь проект
 COPY . .
-
-# Сборка статики
-RUN python manage.py collectstatic --noinput
 
 # Открываем порт для взаимодействия с проектом
 EXPOSE 8000
