@@ -36,3 +36,4 @@ class BookLoanSerializer(serializers.ModelSerializer):
             "returned_at",
             "is_returned",
         ]
+        read_only_fields = ("user", "borrowed_at",)

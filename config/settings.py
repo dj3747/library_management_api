@@ -60,6 +60,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+def in_docker():
+    return os.path.exists('/.dockerenv')
+DB_HOST = 'db' if in_docker() else 'localhost'
 
 DATABASES = {
     "default": {
@@ -67,7 +70,7 @@ DATABASES = {
         "NAME": os.getenv("DB_NAME"),
         "USER": os.getenv("DB_USER"),
         "PASSWORD": os.getenv("DB_PASSWORD"),
-        "HOST": os.getenv("DB_HOST", "db"),
+        "HOST": os.getenv("DB_HOST", DB_HOST),
         "PORT": os.getenv("DB_PORT"),
     }
 }
